@@ -1,0 +1,32 @@
+plugins {
+    id 'java'
+}
+
+group = 'ru.netology'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.3'
+    testImplementation 'io.appium:java-client:10.0.0'
+    testImplementation 'org.slf4j:slf4j-simple:2.0.13'
+}
+
+test {
+    useJUnitPlatform()
+    // system properties for capabilities
+    systemProperty 'app.path', System.getProperty('app.path', '')
+    systemProperty 'device.name', System.getProperty('device.name', 'Android')
+    systemProperty 'udid', System.getProperty('udid', '')
+    systemProperty 'app.package', System.getProperty('app.package', '')
+    systemProperty 'app.activity', System.getProperty('app.activity', '')
+}
